@@ -1,26 +1,25 @@
 class Bgpipe < Formula
   desc "BGP reverse proxy, firewall, and pipeline processor"
   homepage "https://bgpipe.org/"
-  version "0.28.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/bgpfix/bgpipe/releases/download/v0.28.0/bgpipe-darwin-arm64", using: :nounzip
-      sha256 "ce429a18b774ab210a7ce10d54303a9cee88719fdeb03da3bbbba7a82865be36"
+      url "https://github.com/bgpfix/bgpipe/releases/download/v0.30.0/bgpipe-darwin-arm64", using: :nounzip
+      sha256 "d0bfd6a49afa9a195c5fc1653de23280d34df1fc1c75a3868fa7e447a7ac7a05"
     else
-      url "https://github.com/bgpfix/bgpipe/releases/download/v0.28.0/bgpipe-darwin-amd64", using: :nounzip
-      sha256 "5461e5b44ec473f8fd4f260ab06b78378e09e352b4aca7c676d73fb27297f8c7"
+      url "https://github.com/bgpfix/bgpipe/releases/download/v0.30.0/bgpipe-darwin-amd64", using: :nounzip
+      sha256 "61294ac418aae00947cb210d18aabf6cb893fdcea3b21764d99c2c803659baa4"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/bgpfix/bgpipe/releases/download/v0.28.0/bgpipe-linux-arm64", using: :nounzip
-      sha256 "c02f895d8b0ed29242ac6533ea57835986da204b7425da61d24b853a013bc6fa"
+      url "https://github.com/bgpfix/bgpipe/releases/download/v0.30.0/bgpipe-linux-arm64", using: :nounzip
+      sha256 "8655534cdc9d5f95ea68c5e9975a7bac8aeca9b91ab8ec1c78bd0dae5fbecfa7"
     else
-      url "https://github.com/bgpfix/bgpipe/releases/download/v0.28.0/bgpipe-linux-amd64", using: :nounzip
-      sha256 "8cc2615068f003a6a0a12e722102857d2b85fe672e1645dbca4dcc741799f8c4"
+      url "https://github.com/bgpfix/bgpipe/releases/download/v0.30.0/bgpipe-linux-amd64", using: :nounzip
+      sha256 "1240f9e1bee3c9816a3c7a426882e2bab20d648a367b6e2f529650e3da63dbd1"
     end
   end
 
@@ -29,6 +28,6 @@ class Bgpipe < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/bgpipe --version")
+    assert_match version.to_s, shell_output("#{bin}/bgpipe --version 2>&1")
   end
 end
